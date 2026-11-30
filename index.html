@@ -641,7 +641,31 @@
                 </div>
                 <div class="cart-total">
                     <h3>Totali: <span id="cart-total">€0.00</span></h3>
-                    <button class="checkout-btn">Bli Tani</button>
+                    <button class="checkout-btn" onclick="showCheckoutForm()">Bli Tani</button>
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="checkout-form" id="checkout-form" style="display: none;">
+                    <h3>Informacioni për porosi</h3>
+                    <form id="order-form">
+                        <div class="form-group">
+                            <label>Emri dhe Mbiemri</label>
+                            <input type="text" id="customer-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="customer-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Numri i telefonit</label>
+                            <input type="tel" id="customer-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Adresa</label>
+                            <textarea id="customer-address" required></textarea>
+                        </div>
+                        <button type="button" class="submit-order" onclick="sendOrderEmail()">Dërgo Porosinë</button>
+                    </form>
                 </div>
             </section>
         </main>

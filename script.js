@@ -201,6 +201,52 @@ function updateCartDisplay() {
     cartTotal.textContent = `€${total.toFixed(2)}`;
 }
 
+// Show Checkout Form
+function showCheckoutForm() {
+    if (cart.length === 0) {
+        alert('Shporta juaj është e zbrazët!');
+        return;
+    }
+
+    const checkoutForm = document.getElementById('checkout-form');
+    checkoutForm.style.display = 'block';
+
+    // Scroll to form
+    checkoutForm.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Send Order Email
+function sendOrderEmail() {
+    const name = document.getElementById('customer-name').value;
+    const email = document.getElementById('customer-email').value;
+    const phone = document.getElementById('customer-phone').value;
+    const address = document.getElementById('customer-address').value;
+
+    if (!name || !email || !phone || !address) {
+        alert('Ju lutem plotësoni të gjitha fushat!');
+        return;
+    }
+
+    // Create email content
+    const itemsText = cart.map(item => `${item.name} - ${item.price} x ${item.quantity}`).join('\n');
+    const total = cartTotal.textContent;
+
+    const subject = encodeURIComponent('Porosi e re - Binaket Mini Shop');
+    const body = encodeURIComponent(
+        `Emri: ${name}\n` +
+        `Email: ${email}\n` +
+        `Telefoni: ${phone}\n` +
+        `Adresa: ${address}\n\n` +
+        `Produktet:\n${itemsText}\n\n` +
+        `Totali: ${total}`
+    );
+
+    // Open email client
+    window.location.href = `mailto:neron123m@gmail.com?subject=${subject}&body=${body}`;
+
+    alert('Porosia do të dërgohet përmes klientit tuaj të email-it!');
+}
+
 // Cart Button
 function setupCartButton() {
     const cartButton = document.querySelector('.cart-btn');
