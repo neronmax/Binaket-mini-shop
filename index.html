@@ -647,24 +647,26 @@
                 <!-- Checkout Form -->
                 <div class="checkout-form" id="checkout-form" style="display: none;">
                     <h3>Informacioni për porosi</h3>
-                    <form id="order-form">
+                    <form action="https://formspree.io/f/xkgzbywq" method="POST" id="order-form">
+                        <input type="hidden" name="cart_items" id="cart-items-hidden">
+                        <input type="hidden" name="cart_total" id="cart-total-hidden">
                         <div class="form-group">
                             <label>Emri dhe Mbiemri</label>
-                            <input type="text" id="customer-name" required>
+                            <input type="text" name="name" required>
                         </div>
                         <div class="form-group">
                             <label>Email</label>
-                            <input type="email" id="customer-email" required>
+                            <input type="email" name="email" required>
                         </div>
                         <div class="form-group">
                             <label>Numri i telefonit</label>
-                            <input type="tel" id="customer-phone" required>
+                            <input type="tel" name="phone" required>
                         </div>
                         <div class="form-group">
                             <label>Adresa</label>
-                            <textarea id="customer-address" required></textarea>
+                            <textarea name="address" required></textarea>
                         </div>
-                        <button type="button" class="submit-order" onclick="sendOrderEmail()">Dërgo Porosinë</button>
+                        <button type="submit" class="submit-order">Dërgo Porosinë</button>
                     </form>
                 </div>
             </section>

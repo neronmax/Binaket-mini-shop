@@ -211,41 +211,34 @@ function showCheckoutForm() {
     const checkoutForm = document.getElementById('checkout-form');
     checkoutForm.style.display = 'block';
 
+    // Populate hidden fields with cart data
+    const cartItemsHidden = document.getElementById('cart-items-hidden');
+    const cartTotalHidden = document.getElementById('cart-total-hidden');
+
+    const itemsText = cart.map(item => `${item.name} - ${item.price} x ${item.quantity}`).join('\n');
+    cartItemsHidden.value = itemsText;
+    cartTotalHidden.value = cartTotal.textContent;
+
     // Scroll to form
     checkoutForm.scrollIntoView({ behavior: 'smooth' });
 }
 
-// Send Order Email
-function sendOrderEmail() {
-    const name = document.getElementById('customer-name').value;
-    const email = document.getElementById('customer-email').value;
-    const phone = document.getElementById('customer-phone').value;
-    const address = document.getElementById('customer-address').value;
-
-    if (!name || !email || !phone || !address) {
-        alert('Ju lutem plotësoni të gjitha fushat!');
+// Handle form submission
+document.getElementById('order-form').addEventListener('submit', function(e) {
+    if (cart.length === 0) {
+        e.preventDefault();
+        alert('Shporta juaj është e zbrazët!');
         return;
     }
 
-    // Create email content
+    // Update hidden fields before submission
+    const cartItemsHidden = document.getElementById('cart-items-hidden');
+    const cartTotalHidden = document.getElementById('cart-total-hidden');
+
     const itemsText = cart.map(item => `${item.name} - ${item.price} x ${item.quantity}`).join('\n');
-    const total = cartTotal.textContent;
-
-    const subject = encodeURIComponent('Porosi e re - Binaket Mini Shop');
-    const body = encodeURIComponent(
-        `Emri: ${name}\n` +
-        `Email: ${email}\n` +
-        `Telefoni: ${phone}\n` +
-        `Adresa: ${address}\n\n` +
-        `Produktet:\n${itemsText}\n\n` +
-        `Totali: ${total}`
-    );
-
-    // Open email client
-    window.location.href = `mailto:neron123m@gmail.com?subject=${subject}&body=${body}`;
-
-    alert('Porosia do të dërgohet përmes klientit tuaj të email-it!');
-}
+    cartItemsHidden.value = itemsText;
+    cartTotalHidden.value = cartTotal.textContent;
+});
 
 // Cart Button
 function setupCartButton() {
